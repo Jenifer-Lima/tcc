@@ -1,12 +1,11 @@
 from sklearn.tree import DecisionTreeClassifier
 import joblib
-from TCC.src.k_fold import dividir_dados, avaliar_kfold, avaliar_holdout
+from TCC.src.k_fold import avaliar_kfold
 
 X = joblib.load('../../data/X.pkl')
 y = joblib.load('../../data/y.pkl')
 
-X_train, X_test, y_train, y_test = dividir_dados(X, y)
+#max_depth=5 e min_samples=2
+modelo = DecisionTreeClassifier(random_state=42, max_depth=5, min_samples_leaf=2)
+avaliar_kfold(modelo, X, y)
 
-modelo = DecisionTreeClassifier(random_state=42)
-avaliar_kfold(modelo, X_train, y_train)
-avaliar_holdout(modelo, X_train, X_test, y_train, y_test, 'Decision Tree')

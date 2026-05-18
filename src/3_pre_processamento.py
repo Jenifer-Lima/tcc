@@ -2,7 +2,6 @@ import pandas as pd
 import re
 from nltk.corpus import stopwords
 import joblib
-from sklearn.feature_extraction.text import TfidfVectorizer
 from sklearn.feature_extraction.text import CountVectorizer
 
 stop_words = set(stopwords.words('portuguese'))
